@@ -1,0 +1,611 @@
+{
+  "savedAt": "2026-12-18T11:00:49.071Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_cd4ce06d-37e5-4921-a25a-65d78f554e79",
+    "phase": "finished",
+    "superstep": 9,
+    "createdAt": "2026-12-18T11:00:49.070Z",
+    "completedNodeIds": [
+      "issue",
+      "prepare",
+      "brief",
+      "fix",
+      "verify",
+      "open_pr",
+      "gate",
+      "keeper",
+      "land",
+      "done"
+    ],
+    "scheduledNodeIds": [
+      "issue",
+      "prepare",
+      "brief",
+      "fix",
+      "verify",
+      "open_pr",
+      "gate",
+      "keeper",
+      "land",
+      "done"
+    ],
+    "matchedEdgeIds": [
+      "issue-prepare",
+      "prepare-brief",
+      "brief-fix",
+      "fix-verify",
+      "verify-open-pr",
+      "open-pr-gate",
+      "gate-keeper",
+      "keeper-land",
+      "land-done"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+        "rule": "typescript:S1534",
+        "type": "BUG",
+        "severity": "MAJOR",
+        "component": "nuomi8-ai_owlshift:src/state.ts",
+        "location": "nuomi8-ai_owlshift:src/state.ts:196",
+        "line": 196,
+        "message": "Duplicate name 'issueKey'."
+      },
+      "nodes": {
+        "issue": {
+          "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+          "rule": "typescript:S1534",
+          "type": "BUG",
+          "severity": "MAJOR",
+          "component": "nuomi8-ai_owlshift:src/state.ts",
+          "location": "nuomi8-ai_owlshift:src/state.ts:196",
+          "line": 196,
+          "message": "Duplicate name 'issueKey'."
+        },
+        "prepare": {
+          "id": "tool_call_70ca02ad-a218-451c-98e5-0f116b5fe060",
+          "name": "prepare_worktree",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "branch": "owlshift/AaKIwI7l9O4JGqD7X0lw",
+            "worktree": "/home/user/owlshift/.owlshift/worktrees/AaKIwI7l9O4JGqD7X0lw",
+            "reused": false,
+            "summary": "worktree on owlshift/AaKIwI7l9O4JGqD7X0lw"
+          },
+          "metadata": {
+            "durationMs": 18,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "brief": {
+          "id": "run_6e14162a-6acc-4e6d-b868-d7a4de86fb1b",
+          "agentId": "owlshift-scout",
+          "sessionId": "session_7a3bfd7c-d95a-421a-bfd0-81492f529f49",
+          "traceId": "trace_f8c8af29-abb2-4ce4-b919-5a3751f81657",
+          "content": "[\n  {\n    \"issueKey\": \"AaKIwI7l9O4JGqD7X0lw\",\n    \"risk\": \"low\",\n    \"score\": 95,\n    \"reason\": \"Fixing a duplicate property name in an object literal or interface is safe and self-contained.\",\n    \"brief\": \"In src/state.ts around line 196, remove or rename the duplicate 'issueKey' property to resolve the collision. Do not modify surrounding logic or state structures unless required for compilation. Run existing test suites (e.g., npm test) to verify that state handling and type definitions remain valid.\"\n  }\n]",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "fix": {
+          "id": "tool_call_73708c8e-fb9f-4b66-9318-abd5935f0b76",
+          "name": "tirion_fix",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "outcome": "completed",
+            "summary": "I have fixed the SonarQube issue (typescript:S1534: Duplicate name 'issueKey') in `src/state.ts`. The duplicate `issueKey` property was removed from the object literal in the `upsert` method. To verify the fix and ensur…",
+            "filesChanged": 2,
+            "durationMs": 33183,
+            "error": ""
+          },
+          "metadata": {
+            "durationMs": 33197,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "verify": {
+          "id": "tool_call_53d4fc03-1644-4cf3-983d-88867d7766bf",
+          "name": "verify_tests",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "passed": true,
+            "exitCode": 0,
+            "durationMs": 17599,
+            "summary": "tests passed in 17.6s",
+            "skipped": false
+          },
+          "metadata": {
+            "durationMs": 17600,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "open_pr": {
+          "id": "tool_call_21f20c10-2fe2-40f4-986d-b72bc8ce6eb7",
+          "name": "open_pull_request",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "number": 1,
+            "url": "https://github.com/nuomi8-ai/owlshift/pull/1",
+            "summary": "PR #1"
+          },
+          "metadata": {
+            "durationMs": 2082,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "gate": {
+          "id": "tool_call_25610e20-2176-4a2c-9b0b-caa6838398de",
+          "name": "await_quality_gate",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "passed": true,
+            "status": "OK",
+            "summary": "OK (5 conditions)",
+            "polls": 8,
+            "timedOut": false
+          },
+          "metadata": {
+            "durationMs": 76510,
+            "annotations": {
+              "readOnly": true,
+              "idempotent": true
+            }
+          }
+        },
+        "keeper": {
+          "id": "run_a34f9893-4c89-40a6-8f50-335e1d6a8ace",
+          "agentId": "owlshift-keeper",
+          "sessionId": "session_002542fb-c960-4e4f-b6ae-8840efe6e6e7",
+          "traceId": "trace_a7c791dc-fb61-4700-bb74-89202ebc075f",
+          "content": "```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.\",\n  \"reason\": \"The fix resolves a duplicate object literal key (typescript:S1534), tests pass successfully, and the quality gate passed with OK status.\",\n  \"morningBullets\": [\n    \"Resolved SonarQube bug typescript:S1534 (Duplicate name 'issueKey') in src/state.ts\",\n    \"All tests passed successfully in 17.6s\",\n    \"SonarQube quality gate passed (OK)\"\n  ]\n}\n```",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "land": {
+          "id": "tool_call_6cd359a1-e58f-4ce4-9d0d-60d4d3c822dd",
+          "name": "land_outcome",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "status": "needs_review",
+            "merged": false,
+            "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+            "prNumber": 1,
+            "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+            "gateStatus": "OK"
+          },
+          "metadata": {
+            "durationMs": 199,
+            "annotations": {
+              "idempotent": true
+            }
+          }
+        },
+        "done": {
+          "ok": true,
+          "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+          "status": "needs_review",
+          "merged": false,
+          "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+          "prNumber": 1,
+          "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+          "gateStatus": "OK"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "issue",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-18T10:58:25.463Z",
+          "endedAt": "2026-12-18T10:58:25.465Z",
+          "input": {
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "rule": "typescript:S1534",
+            "type": "BUG",
+            "severity": "MAJOR",
+            "component": "nuomi8-ai_owlshift:src/state.ts",
+            "location": "nuomi8-ai_owlshift:src/state.ts:196",
+            "line": 196,
+            "message": "Duplicate name 'issueKey'."
+          },
+          "output": {
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "rule": "typescript:S1534",
+            "type": "BUG",
+            "severity": "MAJOR",
+            "component": "nuomi8-ai_owlshift:src/state.ts",
+            "location": "nuomi8-ai_owlshift:src/state.ts:196",
+            "line": 196,
+            "message": "Duplicate name 'issueKey'."
+          }
+        },
+        {
+          "nodeId": "prepare",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-18T10:58:25.466Z",
+          "endedAt": "2026-12-18T10:58:25.495Z",
+          "input": {
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "rule": "typescript:S1534",
+            "type": "BUG",
+            "severity": "MAJOR",
+            "component": "nuomi8-ai_owlshift:src/state.ts",
+            "location": "nuomi8-ai_owlshift:src/state.ts:196",
+            "line": 196,
+            "message": "Duplicate name 'issueKey'."
+          },
+          "output": {
+            "id": "tool_call_70ca02ad-a218-451c-98e5-0f116b5fe060",
+            "name": "prepare_worktree",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "branch": "owlshift/AaKIwI7l9O4JGqD7X0lw",
+              "worktree": "/home/user/owlshift/.owlshift/worktrees/AaKIwI7l9O4JGqD7X0lw",
+              "reused": false,
+              "summary": "worktree on owlshift/AaKIwI7l9O4JGqD7X0lw"
+            },
+            "metadata": {
+              "durationMs": 18,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "brief",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-18T10:58:25.497Z",
+          "endedAt": "2026-12-18T10:58:26.337Z",
+          "input": "Write the fix brief for this SonarQube issue.\n- Key: AaKIwI7l9O4JGqD7X0lw\n- Rule: typescript:S1534\n- Type / severity: BUG / MAJOR\n- Location: nuomi8-ai_owlshift:src/state.ts:196\n- Message: Duplicate name 'issueKey'.\n\nReply with a short plain-text brief (2-4 sentences): what to change, what not to touch, and how to prove the fix with tests.",
+          "output": {
+            "id": "run_6e14162a-6acc-4e6d-b868-d7a4de86fb1b",
+            "agentId": "owlshift-scout",
+            "sessionId": "session_7a3bfd7c-d95a-421a-bfd0-81492f529f49",
+            "traceId": "trace_f8c8af29-abb2-4ce4-b919-5a3751f81657",
+            "content": "[\n  {\n    \"issueKey\": \"AaKIwI7l9O4JGqD7X0lw\",\n    \"risk\": \"low\",\n    \"score\": 95,\n    \"reason\": \"Fixing a duplicate property name in an object literal or interface is safe and self-contained.\",\n    \"brief\": \"In src/state.ts around line 196, remove or rename the duplicate 'issueKey' property to resolve the collision. Do not modify surrounding logic or state structures unless required for compilation. Run existing test suites (e.g., npm test) to verify that state handling and type definitions remain valid.\"\n  }\n]",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_6e14162a-6acc-4e6d-b868-d7a4de86fb1b",
+          "runtimeTraceId": "trace_f8c8af29-abb2-4ce4-b919-5a3751f81657"
+        },
+        {
+          "nodeId": "fix",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-18T10:58:26.338Z",
+          "endedAt": "2026-12-18T10:58:59.542Z",
+          "input": {
+            "id": "run_6e14162a-6acc-4e6d-b868-d7a4de86fb1b",
+            "agentId": "owlshift-scout",
+            "sessionId": "session_7a3bfd7c-d95a-421a-bfd0-81492f529f49",
+            "traceId": "trace_f8c8af29-abb2-4ce4-b919-5a3751f81657",
+            "content": "[\n  {\n    \"issueKey\": \"AaKIwI7l9O4JGqD7X0lw\",\n    \"risk\": \"low\",\n    \"score\": 95,\n    \"reason\": \"Fixing a duplicate property name in an object literal or interface is safe and self-contained.\",\n    \"brief\": \"In src/state.ts around line 196, remove or rename the duplicate 'issueKey' property to resolve the collision. Do not modify surrounding logic or state structures unless required for compilation. Run existing test suites (e.g., npm test) to verify that state handling and type definitions remain valid.\"\n  }\n]",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_73708c8e-fb9f-4b66-9318-abd5935f0b76",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "outcome": "completed",
+              "summary": "I have fixed the SonarQube issue (typescript:S1534: Duplicate name 'issueKey') in `src/state.ts`. The duplicate `issueKey` property was removed from the object literal in the `upsert` method. To verify the fix and ensur…",
+              "filesChanged": 2,
+              "durationMs": 33183,
+              "error": ""
+            },
+            "metadata": {
+              "durationMs": 33197,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "verify",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-18T10:58:59.543Z",
+          "endedAt": "2026-12-18T10:59:17.149Z",
+          "input": {
+            "id": "tool_call_73708c8e-fb9f-4b66-9318-abd5935f0b76",
+            "name": "tirion_fix",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "outcome": "completed",
+              "summary": "I have fixed the SonarQube issue (typescript:S1534: Duplicate name 'issueKey') in `src/state.ts`. The duplicate `issueKey` property was removed from the object literal in the `upsert` method. To verify the fix and ensur…",
+              "filesChanged": 2,
+              "durationMs": 33183,
+              "error": ""
+            },
+            "metadata": {
+              "durationMs": 33197,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_53d4fc03-1644-4cf3-983d-88867d7766bf",
+            "name": "verify_tests",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "passed": true,
+              "exitCode": 0,
+              "durationMs": 17599,
+              "summary": "tests passed in 17.6s",
+              "skipped": false
+            },
+            "metadata": {
+              "durationMs": 17600,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "open_pr",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-18T10:59:17.150Z",
+          "endedAt": "2026-12-18T10:59:19.235Z",
+          "input": {
+            "id": "tool_call_53d4fc03-1644-4cf3-983d-88867d7766bf",
+            "name": "verify_tests",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "passed": true,
+              "exitCode": 0,
+              "durationMs": 17599,
+              "summary": "tests passed in 17.6s",
+              "skipped": false
+            },
+            "metadata": {
+              "durationMs": 17600,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_21f20c10-2fe2-40f4-986d-b72bc8ce6eb7",
+            "name": "open_pull_request",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "number": 1,
+              "url": "https://github.com/nuomi8-ai/owlshift/pull/1",
+              "summary": "PR #1"
+            },
+            "metadata": {
+              "durationMs": 2082,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-18T10:59:31.356Z",
+          "endedAt": "2026-12-18T11:00:47.897Z",
+          "input": {
+            "id": "tool_call_21f20c10-2fe2-40f4-986d-b72bc8ce6eb7",
+            "name": "open_pull_request",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "number": 1,
+              "url": "https://github.com/nuomi8-ai/owlshift/pull/1",
+              "summary": "PR #1"
+            },
+            "metadata": {
+              "durationMs": 2082,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "output": {
+            "id": "tool_call_25610e20-2176-4a2c-9b0b-caa6838398de",
+            "name": "await_quality_gate",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "passed": true,
+              "status": "OK",
+              "summary": "OK (5 conditions)",
+              "polls": 8,
+              "timedOut": false
+            },
+            "metadata": {
+              "durationMs": 76510,
+              "annotations": {
+                "readOnly": true,
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_25610e20-2176-4a2c-9b0b-caa6838398de",
+            "name": "await_quality_gate",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "passed": true,
+              "status": "OK",
+              "summary": "OK (5 conditions)",
+              "polls": 8,
+              "timedOut": false
+            },
+            "metadata": {
+              "durationMs": 76510,
+              "annotations": {
+                "readOnly": true,
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "keeper",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 7,
+          "startedAt": "2026-12-18T11:00:47.901Z",
+          "endedAt": "2026-12-18T11:00:48.858Z",
+          "input": "Review the evidence for SonarQube issue AaKIwI7l9O4JGqD7X0lw (BUG / MAJOR, rule typescript:S1534).\nfix.ok=true | fix.summary=I have fixed the SonarQube issue (typescript:S1534: Duplicate name 'issueKey') in `src/state.ts`. The duplicate `issueKey` property was removed from the object literal in the `upsert` method. To verify the fix and ensur… | files.changed=2\ntests.passed=true | tests.summary=tests passed in 17.6s\npr.url=https://github.com/nuomi8-ai/owlshift/pull/1\ngate.passed=true | gate.status=OK | gate.summary=OK (5 conditions)\nReturn the JSON verdict now.",
+          "output": {
+            "id": "run_a34f9893-4c89-40a6-8f50-335e1d6a8ace",
+            "agentId": "owlshift-keeper",
+            "sessionId": "session_002542fb-c960-4e4f-b6ae-8840efe6e6e7",
+            "traceId": "trace_a7c791dc-fb61-4700-bb74-89202ebc075f",
+            "content": "```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.\",\n  \"reason\": \"The fix resolves a duplicate object literal key (typescript:S1534), tests pass successfully, and the quality gate passed with OK status.\",\n  \"morningBullets\": [\n    \"Resolved SonarQube bug typescript:S1534 (Duplicate name 'issueKey') in src/state.ts\",\n    \"All tests passed successfully in 17.6s\",\n    \"SonarQube quality gate passed (OK)\"\n  ]\n}\n```",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_a34f9893-4c89-40a6-8f50-335e1d6a8ace",
+          "runtimeTraceId": "trace_a7c791dc-fb61-4700-bb74-89202ebc075f"
+        },
+        {
+          "nodeId": "land",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 8,
+          "startedAt": "2026-12-18T11:00:48.859Z",
+          "endedAt": "2026-12-18T11:00:49.068Z",
+          "input": {
+            "id": "run_a34f9893-4c89-40a6-8f50-335e1d6a8ace",
+            "agentId": "owlshift-keeper",
+            "sessionId": "session_002542fb-c960-4e4f-b6ae-8840efe6e6e7",
+            "traceId": "trace_a7c791dc-fb61-4700-bb74-89202ebc075f",
+            "content": "```json\n{\n  \"verdict\": \"approve\",\n  \"summary\": \"Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.\",\n  \"reason\": \"The fix resolves a duplicate object literal key (typescript:S1534), tests pass successfully, and the quality gate passed with OK status.\",\n  \"morningBullets\": [\n    \"Resolved SonarQube bug typescript:S1534 (Duplicate name 'issueKey') in src/state.ts\",\n    \"All tests passed successfully in 17.6s\",\n    \"SonarQube quality gate passed (OK)\"\n  ]\n}\n```",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_6cd359a1-e58f-4ce4-9d0d-60d4d3c822dd",
+            "name": "land_outcome",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "status": "needs_review",
+              "merged": false,
+              "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+              "prNumber": 1,
+              "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+              "gateStatus": "OK"
+            },
+            "metadata": {
+              "durationMs": 199,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6cd359a1-e58f-4ce4-9d0d-60d4d3c822dd",
+            "name": "land_outcome",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+              "status": "needs_review",
+              "merged": false,
+              "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+              "prNumber": 1,
+              "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+              "gateStatus": "OK"
+            },
+            "metadata": {
+              "durationMs": 199,
+              "annotations": {
+                "idempotent": true
+              }
+            }
+          }
+        },
+        {
+          "nodeId": "done",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 9,
+          "startedAt": "2026-12-18T11:00:49.069Z",
+          "endedAt": "2026-12-18T11:00:49.070Z",
+          "input": {
+            "ok": true,
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "status": "needs_review",
+            "merged": false,
+            "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+            "prNumber": 1,
+            "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+            "gateStatus": "OK"
+          },
+          "output": {
+            "ok": true,
+            "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+            "status": "needs_review",
+            "merged": false,
+            "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+            "prNumber": 1,
+            "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+            "gateStatus": "OK"
+          }
+        }
+      ],
+      "toolJournalRunId": "workflow_lineage_eb3e61a6-3c19-4bea-97ce-80898c8f3a60"
+    },
+    "graphFingerprint": "88cbc138788aa6da0d9719535d3ce102e76c13ad1337fc4181a22f97d625b034"
+  }
+}

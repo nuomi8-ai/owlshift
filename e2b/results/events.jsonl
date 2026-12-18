@@ -1,0 +1,38 @@
+{"ts":"2026-12-18T10:58:24Z","tag":"shift","event":"log","line":"Owlshift night shift starting","project":"nuomi8-ai_owlshift","repo":"nuomi8-ai/owlshift","model":"google:gemini-3.5-flash-lite","hours":"6.5","autoMerge":"low-risk","dryRun":false,"pid":2772}
+{"ts":"2026-12-18T10:58:24Z","tag":"round","event":"log","line":"round 1 starting","pending":0}
+{"ts":"2026-12-18T10:58:24Z","tag":"triage","event":"log","line":"triage 3 open issues, 3 not yet attempted","round":1,"open":3,"fresh":3}
+{"ts":"2026-12-18T10:58:25Z","tag":"triage","event":"log","line":"queued AaKIwI7l9O4JGqD7X0lw (low risk, score 90)","issue":"AaKIwI7l9O4JGqD7X0lw","rule":"typescript:S1534","risk":"low","source":"scout-agent"}
+{"ts":"2026-12-18T10:58:25Z","tag":"start","event":"log","line":"issue shift starting","issue":"AaKIwI7l9O4JGqD7X0lw","rule":"typescript:S1534","type":"BUG","severity":"MAJOR"}
+{"ts":"2026-12-18T10:58:25Z","tag":"step","event":"log","line":"✓ issue","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":0}
+{"ts":"2026-12-18T10:58:25Z","tag":"prepare","event":"log","line":"created worktree","issue":"AaKIwI7l9O4JGqD7X0lw","branch":"owlshift/AaKIwI7l9O4JGqD7X0lw"}
+{"ts":"2026-12-18T10:58:25Z","tag":"step","event":"log","line":"✓ prepare","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":1}
+{"ts":"2026-12-18T10:58:26Z","tag":"step","event":"log","line":"✓ brief","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":2}
+{"ts":"2026-12-18T10:58:26Z","tag":"fix","event":"log","line":"handing issue to Tirion","issue":"AaKIwI7l9O4JGqD7X0lw","cwd":"/home/user/owlshift/.owlshift/worktrees/AaKIwI7l9O4JGqD7X0lw"}
+{"ts":"2026-12-18T10:58:59Z","tag":"fix","event":"log","line":"Tirion finished","issue":"AaKIwI7l9O4JGqD7X0lw","outcome":"completed","files":2,"dur":"33s"}
+{"ts":"2026-12-18T10:58:59Z","tag":"step","event":"log","line":"✓ fix","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":3}
+{"ts":"2026-12-18T10:58:59Z","tag":"verify","event":"log","line":"running tests","issue":"AaKIwI7l9O4JGqD7X0lw","cmd":"npm test --silent"}
+{"ts":"2026-12-18T10:59:17Z","tag":"verify","event":"log","line":"tests passed","issue":"AaKIwI7l9O4JGqD7X0lw","exit":0,"dur":"17.6s"}
+{"ts":"2026-12-18T10:59:17Z","tag":"step","event":"log","line":"✓ verify","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":4}
+{"ts":"2026-12-18T10:59:19Z","tag":"pr","event":"log","line":"opened pull request #1","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1,"url":"https://github.com/nuomi8-ai/owlshift/pull/1","commit":"e17b3d15e1443df8c66588532c25d34e751cf223"}
+{"ts":"2026-12-18T10:59:19Z","tag":"step","event":"log","line":"✓ open_pr","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":5}
+{"ts":"2026-12-18T10:59:19Z","tag":"gate","event":"log","line":"poll 1: quality gate is UNKNOWN","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1}
+{"ts":"2026-12-18T10:59:31Z","tag":"shift","event":"log","line":"Owlshift night shift starting","project":"nuomi8-ai_owlshift","repo":"nuomi8-ai/owlshift","model":"google:gemini-3.5-flash-lite","hours":"6.5","autoMerge":"low-risk","dryRun":false,"pid":5753}
+{"ts":"2026-12-18T10:59:31Z","tag":"recover","event":"log","line":"found an unfinished work order after a crash: AaKIwI7l9O4JGqD7X0lw","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":5,"completed":"issue,prepare,brief,fix,verify,open_pr","next":"gate"}
+{"ts":"2026-12-18T10:59:31Z","tag":"recover","event":"log","line":"1 work order(s) will resume from their last checkpoint"}
+{"ts":"2026-12-18T10:59:31Z","tag":"round","event":"log","line":"round 1 starting","pending":1}
+{"ts":"2026-12-18T10:59:31Z","tag":"scout","event":"log","line":"scouting disabled for this run — working the existing queue only"}
+{"ts":"2026-12-18T10:59:31Z","tag":"resume","event":"log","line":"checkpoint found: continuing from step gate","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":5,"completed":"issue,prepare,brief,fix,verify,open_pr","next":"gate"}
+{"ts":"2026-12-18T10:59:31Z","tag":"gate","event":"log","line":"poll 1: quality gate is UNKNOWN","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1}
+{"ts":"2026-12-18T11:00:16Z","tag":"gate","event":"log","line":"poll 5: quality gate is NONE","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1}
+{"ts":"2026-12-18T11:00:47Z","tag":"gate","event":"log","line":"poll 8: quality gate is OK","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1}
+{"ts":"2026-12-18T11:00:47Z","tag":"gate","event":"log","line":"sonarqube quality gate: PASSED","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1,"polls":8}
+{"ts":"2026-12-18T11:00:47Z","tag":"step","event":"log","line":"✓ gate","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":6}
+{"ts":"2026-12-18T11:00:48Z","tag":"step","event":"log","line":"✓ keeper","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":7}
+{"ts":"2026-12-18T11:00:49Z","tag":"land","event":"log","line":"outcome recorded: needs_review","issue":"AaKIwI7l9O4JGqD7X0lw","pr":1,"gate":"OK"}
+{"ts":"2026-12-18T11:00:49Z","tag":"step","event":"log","line":"✓ land","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":8}
+{"ts":"2026-12-18T11:00:49Z","tag":"step","event":"log","line":"✓ done","issue":"AaKIwI7l9O4JGqD7X0lw","superstep":9}
+{"ts":"2026-12-18T11:00:49Z","tag":"work","event":"log","line":"AaKIwI7l9O4JGqD7X0lw workflow finished: needs_review","issue":"AaKIwI7l9O4JGqD7X0lw","status":"needs_review","resumed":true}
+{"ts":"2026-12-18T11:00:49Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (4 conditions)"}
+{"ts":"2026-12-18T11:00:49Z","tag":"heartbeat","event":"log","line":"round 1 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T11:00:50Z","tag":"scribe","event":"log","line":"morning report composed","file":"/home/user/owlshift/runs/morning-report-2026-12-18.md","narrative":"agent"}
+{"ts":"2026-12-18T11:00:50Z","tag":"report","event":"log","line":"morning report written","file":"/home/user/owlshift/runs/morning-report-2026-12-18.md","rounds":1,"heartbeats":1}

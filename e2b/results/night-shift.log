@@ -1,0 +1,38 @@
+[2026-12-18T10:58:24Z] [shift] Owlshift night shift starting | project=nuomi8-ai_owlshift repo=nuomi8-ai/owlshift model=google:gemini-3.5-flash-lite hours=6.5 autoMerge=low-risk dryRun=false pid=2772
+[2026-12-18T10:58:24Z] [round] round 1 starting | pending=0
+[2026-12-18T10:58:24Z] [triage] triage 3 open issues, 3 not yet attempted | round=1 open=3 fresh=3
+[2026-12-18T10:58:25Z] [triage] queued AaKIwI7l9O4JGqD7X0lw (low risk, score 90) | issue=AaKIwI7l9O4JGqD7X0lw rule=typescript:S1534 risk=low source=scout-agent
+[2026-12-18T10:58:25Z] [start] issue shift starting | issue=AaKIwI7l9O4JGqD7X0lw rule=typescript:S1534 type=BUG severity=MAJOR
+[2026-12-18T10:58:25Z] [step] ✓ issue | issue=AaKIwI7l9O4JGqD7X0lw superstep=0
+[2026-12-18T10:58:25Z] [prepare] created worktree | issue=AaKIwI7l9O4JGqD7X0lw branch=owlshift/AaKIwI7l9O4JGqD7X0lw
+[2026-12-18T10:58:25Z] [step] ✓ prepare | issue=AaKIwI7l9O4JGqD7X0lw superstep=1
+[2026-12-18T10:58:26Z] [step] ✓ brief | issue=AaKIwI7l9O4JGqD7X0lw superstep=2
+[2026-12-18T10:58:26Z] [fix] handing issue to Tirion | issue=AaKIwI7l9O4JGqD7X0lw cwd=/home/user/owlshift/.owlshift/worktrees/AaKIwI7l9O4JGqD7X0lw
+[2026-12-18T10:58:59Z] [fix] Tirion finished | issue=AaKIwI7l9O4JGqD7X0lw outcome=completed files=2 dur=33s
+[2026-12-18T10:58:59Z] [step] ✓ fix | issue=AaKIwI7l9O4JGqD7X0lw superstep=3
+[2026-12-18T10:58:59Z] [verify] running tests | issue=AaKIwI7l9O4JGqD7X0lw cmd="npm test --silent"
+[2026-12-18T10:59:17Z] [verify] tests passed | issue=AaKIwI7l9O4JGqD7X0lw exit=0 dur=17.6s
+[2026-12-18T10:59:17Z] [step] ✓ verify | issue=AaKIwI7l9O4JGqD7X0lw superstep=4
+[2026-12-18T10:59:19Z] [pr] opened pull request #1 | issue=AaKIwI7l9O4JGqD7X0lw pr=1 url=https://github.com/nuomi8-ai/owlshift/pull/1 commit=e17b3d15e1443df8c66588532c25d34e751cf223
+[2026-12-18T10:59:19Z] [step] ✓ open_pr | issue=AaKIwI7l9O4JGqD7X0lw superstep=5
+[2026-12-18T10:59:19Z] [gate] poll 1: quality gate is UNKNOWN | issue=AaKIwI7l9O4JGqD7X0lw pr=1
+[2026-12-18T10:59:31Z] [shift] Owlshift night shift starting | project=nuomi8-ai_owlshift repo=nuomi8-ai/owlshift model=google:gemini-3.5-flash-lite hours=6.5 autoMerge=low-risk dryRun=false pid=5753
+[2026-12-18T10:59:31Z] [recover] found an unfinished work order after a crash: AaKIwI7l9O4JGqD7X0lw | issue=AaKIwI7l9O4JGqD7X0lw superstep=5 completed=issue,prepare,brief,fix,verify,open_pr next=gate
+[2026-12-18T10:59:31Z] [recover] 1 work order(s) will resume from their last checkpoint
+[2026-12-18T10:59:31Z] [round] round 1 starting | pending=1
+[2026-12-18T10:59:31Z] [scout] scouting disabled for this run — working the existing queue only
+[2026-12-18T10:59:31Z] [resume] checkpoint found: continuing from step gate | issue=AaKIwI7l9O4JGqD7X0lw superstep=5 completed=issue,prepare,brief,fix,verify,open_pr next=gate
+[2026-12-18T10:59:31Z] [gate] poll 1: quality gate is UNKNOWN | issue=AaKIwI7l9O4JGqD7X0lw pr=1
+[2026-12-18T11:00:16Z] [gate] poll 5: quality gate is NONE | issue=AaKIwI7l9O4JGqD7X0lw pr=1
+[2026-12-18T11:00:47Z] [gate] poll 8: quality gate is OK | issue=AaKIwI7l9O4JGqD7X0lw pr=1
+[2026-12-18T11:00:47Z] [gate] sonarqube quality gate: PASSED | issue=AaKIwI7l9O4JGqD7X0lw pr=1 polls=8
+[2026-12-18T11:00:47Z] [step] ✓ gate | issue=AaKIwI7l9O4JGqD7X0lw superstep=6
+[2026-12-18T11:00:48Z] [step] ✓ keeper | issue=AaKIwI7l9O4JGqD7X0lw superstep=7
+[2026-12-18T11:00:49Z] [land] outcome recorded: needs_review | issue=AaKIwI7l9O4JGqD7X0lw pr=1 gate=OK
+[2026-12-18T11:00:49Z] [step] ✓ land | issue=AaKIwI7l9O4JGqD7X0lw superstep=8
+[2026-12-18T11:00:49Z] [step] ✓ done | issue=AaKIwI7l9O4JGqD7X0lw superstep=9
+[2026-12-18T11:00:49Z] [work] AaKIwI7l9O4JGqD7X0lw workflow finished: needs_review | issue=AaKIwI7l9O4JGqD7X0lw status=needs_review resumed=true
+[2026-12-18T11:00:49Z] [gate] sonarqube quality gate (main): PASSED | status=OK detail="OK (4 conditions)"
+[2026-12-18T11:00:49Z] [heartbeat] round 1 done — crew alive | pending=0 mainGate=OK
+[2026-12-18T11:00:50Z] [scribe] morning report composed | file=/home/user/owlshift/runs/morning-report-2026-12-18.md narrative=agent
+[2026-12-18T11:00:50Z] [report] morning report written | file=/home/user/owlshift/runs/morning-report-2026-12-18.md rounds=1 heartbeats=1

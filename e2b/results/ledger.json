@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T11:00:48.867Z",
+  "issues": {
+    "AaKIwI7l9O4JGqD7X0lw": {
+      "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+      "status": "needs_review",
+      "attempts": 1,
+      "createdAt": "2026-12-18T10:58:25.455Z",
+      "updatedAt": "2026-12-18T11:00:48.867Z",
+      "rule": "typescript:S1534",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "component": "nuomi8-ai_owlshift:src/state.ts",
+      "line": 196,
+      "branch": "owlshift/AaKIwI7l9O4JGqD7X0lw",
+      "lastStep": "land",
+      "prNumber": 1,
+      "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+      "outcome": {
+        "status": "needs_review",
+        "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+        "prNumber": 1,
+        "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+        "gateStatus": "OK",
+        "testsPassed": true,
+        "filesChanged": 2,
+        "merged": false,
+        "reason": "not low-risk (BUG/MAJOR); the gate is green and the PR waits for you"
+      }
+    }
+  }
+}

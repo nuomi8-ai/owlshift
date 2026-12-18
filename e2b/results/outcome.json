@@ -1,0 +1,18 @@
+{
+  "issueKey": "AaKIwI7l9O4JGqD7X0lw",
+  "status": "needs_review",
+  "summary": "Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts.",
+  "reason": "not low-risk (BUG/MAJOR); the gate is green and the PR waits for you",
+  "prNumber": 1,
+  "prUrl": "https://github.com/nuomi8-ai/owlshift/pull/1",
+  "gateStatus": "OK",
+  "testsPassed": true,
+  "filesChanged": 2,
+  "merged": false,
+  "morningBullets": [
+    "Resolved SonarQube bug typescript:S1534 (Duplicate name 'issueKey') in src/state.ts",
+    "All tests passed successfully in 17.6s",
+    "SonarQube quality gate passed (OK)"
+  ],
+  "recordedAt": "2026-12-18T11:00:48.867Z"
+}

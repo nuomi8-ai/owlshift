@@ -1,0 +1,1 @@
+{"ts":"2026-12-18T11:00:48.867Z","issueKey":"AaKIwI7l9O4JGqD7X0lw","status":"needs_review","rule":"typescript:S1534","type":"BUG","severity":"MAJOR","pr":1,"gate":"OK","merged":false,"summary":"Tirion successfully fixed a major SonarQube bug by removing a duplicate property in src/state.ts."}

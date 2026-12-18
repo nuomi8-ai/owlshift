@@ -1,0 +1,25 @@
+diff --git a/src/state.ts b/src/state.ts
+index 50f6af8..0a4151d 100644
+--- a/src/state.ts
++++ b/src/state.ts
+@@ -193,8 +193,6 @@ export class Ledger {
+       updatedAt: now,
+       ...(existing ?? {}),
+       ...patch,
+-      issueKey,
+-      createdAt: existing?.createdAt ?? now,
+       updatedAt: now,
+     };
+     this.data.issues[issueKey] = next;
+diff --git a/test/state.test.ts b/test/state.test.ts
+index a27c3f4..0e4d3c1 100644
+--- a/test/state.test.ts
++++ b/test/state.test.ts
+@@ -60,6 +60,7 @@ test("Ledger tracks queued, pending and terminal states across reloads", () => {
+   assert.equal(reloaded.get("AYx1")?.attempts, 1);
+   assert.equal(reloaded.get("AYx1")?.rule, "javascript:S1440");
+   assert.equal(reloaded.get("AYx1")?.createdAt, ledger.get("AYx1")?.createdAt);
++  assert.equal(reloaded.get("AYx1")?.issueKey, "AYx1");
+ });
+ 
+ test("checkpoints are saved atomically to the issue directory and can be cleared", () => {

@@ -15,6 +15,47 @@ built with Tirion, runs on Omega.
 
 ---
 
+## Architecture at a glance
+
+```text
+                         src/main.ts  (CLI: night · resume · report · doctor · help)
+                                              │
+                                              ▼
+                                 NightRunner  (src/night.ts)
+             rounds every 20 min · crash-recovery scan · triage · heartbeat · morning report
+                    │                                     │                              │
+         Scout  (Omega agent)              one Omega workflow per issue          Scribe  (Omega agent)
+         triage + fix brief                (src/workflow.ts, 9 supersteps)       morning narrative
+                    │                                     │
+                    │   issue → prepare → brief → fix → verify → open_pr → gate → keeper → land → done
+                    │             │       │       │      │       │        │       │       │
+                    │        git worktree Scout  Tirion  npm test commit+  SonarQube Keeper  ledger +
+                    │        + branch     agent   CLI    in wt    push     PR gate   agent   Omega memory
+                    │                                     │        (reuse PR)
+                    ▼                                     ▼
+             Omega model provider                 Tirion CLI, headless (--prompt - --format result-json)
+             (google:gemini-3.5-flash-lite)        + Vortex (SonarQube checks in the loop, when enabled)
+
+             External APIs:  SonarQube Cloud Web API (issues, quality gate)  ·  GitHub REST (PR, merge)  ·  git (worktrees)
+```
+
+**State that survives a `SIGKILL` / pulled plug** (all under `runs/state/`, atomic writes):
+
+| Layer | File | Written by | What it guarantees |
+| --- | --- | --- | --- |
+| Omega workflow checkpoint | `state/issues/<key>/checkpoint.json` | `AgentWorkflowRunner` `workflow.checkpointed` event, before the next superstep starts | `superstep`, `completedNodeIds`, `nextNodeIds` → `resume()` continues at the first unfinished step; finished nodes never run again |
+| Omega tool journal | `state/issues/<key>/journal.jsonl` | `FileOmegaDurableTaskJournalStore` | already-succeeded tool calls replay from the journal (no repeated side effect); a call that was in flight when the process died is re-entered because every tool is `annotations: { idempotent: true }` and checks its own artifact file first |
+| Night ledger | `state/ledger.json` + `ledger.jsonl` | `NightRunner` / `land_outcome` | which issues were touched (`queued / in_progress / merged / needs_review / failed / skipped`), attempts, PR number; `in_progress` is "interrupted by a crash" and gets resumed on the next start |
+| Omega Memory | `state/memory.json` | `land_outcome` | one workspace record per outcome (AES-256-GCM, Omega `FileMemoryStore`) |
+
+**Merge policy:** only `OK` gates reach the merge call, and by default
+(`OWLSHIFT_AUTO_MERGE=low-risk`) only `CODE_SMELL` issues with
+`MAJOR/MINOR/INFO` severity are auto-merged (squash). `BUG`, `VULNERABILITY`,
+`BLOCKER`, `CRITICAL`, a Keeper `reject`, or a red/timed-out gate leave the PR
+open, mark the issue `needs_review` and list it under **Needs you** in the morning report.
+
+---
+
 ## What happens during a shift
 
 ```text
@@ -95,12 +136,16 @@ with a model provider configured.
 ```bash
 npm install
 cp .env.example .env      # fill SONAR_TOKEN, GITHUB_TOKEN, model key, repo
-node src/main.ts doctor   # checks node, git, tirion, SonarQube gate API, token, model
-node src/main.ts night    # work a 6.5-hour shift (a round every 20 minutes)
-node src/main.ts resume   # resume after a crash / pulled plug (one pass, no new triage)
-node src/main.ts report   # re-write the morning report from the ledger
-npm test                  # 57 keyless tests: crash recovery, gate, workflow, CLI…
+node --env-file=.env src/main.ts doctor   # checks node, git, tirion, SonarQube gate API, token, model
+node --env-file=.env src/main.ts night    # work a 6.5-hour shift (a round every 20 minutes)
+node --env-file=.env src/main.ts resume   # resume after a crash / pulled plug (one pass, no new triage)
+node --env-file=.env src/main.ts report   # re-write the morning report from the ledger
+npm test                                  # 66 keyless tests: crash recovery, gate, workflow, CLI, report, config…
 ```
+
+> **`--env-file=.env` matters.** Owlshift does not load `.env` itself (no dotenv
+> dependency); Node 22's `node --env-file=.env` does it. Without the flag every
+> value falls back to its default and `doctor` will report missing tokens.
 
 ### Try it locally with no keys: the pull-the-plug demo
 
@@ -116,12 +161,133 @@ with `resume`, and prints the evidence: the checkpoint at superstep 5, the
 resume line `continuing from step gate`, one Tirion invocation in total, and the
 merged outcome + morning report.
 
+## Crash-recovery proof
+
+Besides the keyless SIGKILL test (`test/crash.test.ts`) and the offline demo
+above, the pull-the-plug drill was run on the **real stack** (real SonarQube
+Cloud project, real Tirion 0.5.0.983, real GitHub PR) on **2026-12-18
+10:58–11:00 UTC** in the E2B sandbox:
+
+```text
+[10:58:24Z] [triage] queued AaKIwI7l9O4JGqD7X0lw (low risk, score 90) | source=scout-agent
+[10:58:26Z] [fix] handing issue to Tirion | issue=AaKIwI7l9O4JGqD7X0lw
+[10:58:59Z] [fix] Tirion finished | outcome=completed files=2 dur=33s
+[10:59:17Z] [verify] tests passed | exit=0 dur=17.6s
+[10:59:19Z] [pr] opened pull request #1 | pr=1 url=https://github.com/nuomi8-ai/owlshift/pull/1
+[10:59:19Z] [gate] poll 1: quality gate is UNKNOWN | pr=1
+   ← kill -9 2772 right here (checkpoint superstep=5, next=gate, completed=issue,prepare,brief,fix,verify,open_pr)
+[10:59:31Z] [recover] found an unfinished work order after a crash: AaKIwI7l9O4JGqD7X0lw | superstep=5 … next=gate
+[10:59:31Z] [resume] checkpoint found: continuing from step gate | superstep=5 … next=gate
+[10:59:31Z] [gate] poll 1: quality gate is UNKNOWN | pr=1
+[11:00:16Z] [gate] poll 5: quality gate is NONE | pr=1
+[11:00:47Z] [gate] poll 8: quality gate is OK | pr=1
+[11:00:47Z] [gate] sonarqube quality gate: PASSED | pr=1 polls=8
+[11:00:49Z] [land] outcome recorded: needs_review | pr=1 gate=OK
+```
+
+- No finished work was repeated: `grep -c 'handing issue to Tirion'` = **1**,
+  `running tests` = **1**, `opened pull request` = **1**; the ledger kept
+  `attempts=1` and the issue ended `needs_review` (BUG/MAJOR is never
+  auto-merged — the gate was green and PR #1 waited for a human; it was reviewed
+  and merged as `9b7baa63`, with both CI checks and the SonarQube PR gate `OK`).
+- `tirion-result.json` shows the real Tirion run: outcome `completed`, 2 files
+  changed (`src/state.ts`, `test/state.test.ts`), 10 model steps, 33 s.
+- `node --env-file=.env src/main.ts doctor` reported **11/11 ✓** in the sandbox
+  (node, git, repository, tirion, sonar gate OK, github, model, runs dir, log
+  file, events file, ledger).
+- The raw smoke-drill files (log, checkpoint, ledger, gate/verify/fix results,
+  `tirion-result.json`, `fix.patch`, morning report) are archived in
+  [`e2b/results/`](e2b/results) next to the sandbox scripts; the 6.5-hour
+  night-shift log will be committed in `runs/` as the hackathon requires.
+
+## Running the 6.5-hour shift unattended on E2B
+
+The crew is meant to run overnight on a small always-on Linux box. Our
+reference host is an **E2B sandbox** (`owlshift-node22` template: 2 vCPU / 4 GiB /
+12 GB disk, Node 22.24.0) with the **Tirion CLI** installed inside it. Scripts
+are in [`e2b/`](e2b/README.md).
+
+### 1 · Build the template and create the sandbox
+
+```bash
+export E2B_API_KEY=…            # https://e2b.dev → API keys
+python3 e2b/build_template.py   # Template().from_base_image() + Node 22.24.0, fixed 2 vCPU / 4096 MB
+python3 e2b/create_sandbox.py   # Sandbox.create(template="owlshift-node22", timeout=3600,
+                                #   lifecycle=SandboxLifecycle(on_timeout="pause")) → e2b/sandbox.json
+```
+
+### 2 · Install Tirion inside the sandbox (once)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh -o /tmp/tirion-install.sh
+sh /tmp/tirion-install.sh --no-app     # ~15 s, GPG-signature verified → ~/.local/bin/tirion (0.5.0.983)
+printf '%s\n' "$GEMINI_API_KEY" | tirion auth set google    # stored credential (headless-friendly)
+```
+
+Tirion needs a **provider profile and a model** together (a model flag alone
+fails with `no provider is configured`):
+
+```dotenv
+TIRION_BUILD_PROVIDER_PROFILE=google
+TIRION_BUILD_BASE_MODEL=gemini-3.1-flash-lite
+```
+
+Tirion's `google` provider reads `GOOGLE_API_KEY` / `TIRION_GOOGLE_KEY`, **not**
+`GEMINI_API_KEY` — storing the credential with `tirion auth set google` is the
+simplest headless setup. (Vortex is optional: if the SonarQube Cloud org does
+not have it enabled, `tirion-result.json` simply has no `vortex` block and
+Owlshift's own quality-gate step still guards the merge.)
+
+### 3 · Prepare the repo and environment
+
+```bash
+python3 e2b/setup_repo.py   # git clone → npm ci → writes /home/user/owlshift/.env (chmod 600) → doctor
+```
+
+`.env` in the sandbox holds `SONAR_TOKEN`, `GITHUB_TOKEN` (the
+`nuomi8-ai/owlshift` token), `GEMINI_API_KEY`, the `TIRION_BUILD_*` pair and the
+`OWLSHIFT_*` schedule settings. `doctor` must print **11/11 checks ok**.
+
+### 4 · Start the night shift
+
+```bash
+cd /home/user/owlshift
+nohup node --env-file=.env src/main.ts night > runs/night-stdout.log 2>&1 &
+```
+
+Defaults: **6.5 h** (`OWLSHIFT_DURATION_HOURS`), a round every 20 min, ≤2 issues
+per round, ≤6 issues per night, low-risk auto-merge, one heartbeat line per round
+so the log spans the whole night even if no issue is left to fix.
+
+### 5 · Keep the sandbox awake (E2B Hobby 1-hour cap)
+
+E2B Hobby limits a sandbox to **1 hour of continuous runtime** (`set_timeout`
+is clamped to `started_at + 3600 s`). The sandbox is created with
+`lifecycle.on_timeout="pause"`, which freezes it with memory + filesystem intact
+and costs nothing while paused. An external scheduler calls `keepalive.py` every
+20–30 min: `Sandbox.connect(id, timeout=3600)` resumes the paused sandbox in
+~0.35 s, resets the 1-hour window, and prints the running process + last log
+line. Paused time still counts toward Owlshift's wall-clock deadline, so 6.5 h
+leaves a 30-minute margin over the 6-hour requirement. Running cost is about
+**$0.1656/h** (2 vCPU + 4 GiB), i.e. ≈ $1.08 for a 6.5-hour night.
+
+### 6 · After the night
+
+```bash
+cd /home/user/owlshift
+git add runs/night-shift.log runs/events.jsonl runs/ledger.jsonl runs/checkpoints.jsonl runs/morning-report-*.md
+git commit -m "runs: night shift 2026-12-19" && git push
+```
+
+`runs/state/` and `runs/artifacts/` stay out of git (`.gitignore`), so the
+committed evidence is only the timestamped log, ledger and morning report.
+
 ## Pull-the-plug test (real run)
 
-1. Start the night: `node src/main.ts night` (systemd, tmux, or a hosted runner).
+1. Start the night: `node --env-file=.env src/main.ts night` (systemd, tmux, or a hosted runner).
 2. While it is working an issue (`[fix] handing issue to Tirion` or
    `[gate] poll …`), kill it hard: `kill -9 <pid>` or close the terminal.
-3. Start it again: `node src/main.ts night` (or `node src/main.ts resume`).
+3. Start it again: `node --env-file=.env src/main.ts night` (or `node --env-file=.env src/main.ts resume`).
 4. The log shows `[recover] found an unfinished work order after a crash` and
    `[resume] checkpoint found: continuing from step <step>`. Finished steps
    (`prepare`, `brief`, `fix`, `verify`, `open_pr`) are not run again; the tool
@@ -142,6 +308,8 @@ All settings come from the environment (`.env.example` documents each one):
 | `GITHUB_TOKEN` | — | Fine-grained PAT: Contents R/W, Pull requests R/W |
 | `OWLSHIFT_MODEL` | `google:gemini-3.5-flash-lite` | Omega model route for Scout / Keeper / Scribe (`echo` = offline rules) |
 | `TIRION_CMD` | `tirion` | Tirion CLI executable |
+| `TIRION_BUILD_PROVIDER_PROFILE` / `TIRION_BUILD_BASE_MODEL` | — | Provider profile + model passed to Tirion (both are required) |
+| `TIRION_VORTEX_*` | — | Optional Vortex connection (`CLOUD`, `ORGANIZATION`, `PROJECT`, `TOKEN`) |
 | `OWLSHIFT_TEST_COMMAND` | `npm test --silent` | Test command run in the issue worktree |
 | `OWLSHIFT_AUTO_MERGE` | `low-risk` | `low-risk` (CODE_SMELL MAJOR/MINOR/INFO only), `never`, `always` |
 | `OWLSHIFT_DURATION_HOURS` | `6.5` | Shift length |
@@ -170,10 +338,11 @@ src/
   state.ts      ledger, checkpoints, atomic writes
   logger.ts     timestamped night log + JSONL events
   report.ts     morning report
-test/           57 tests (node:test, no API keys): crash/resume SIGKILL, gate
-                paths, workflow, night rounds, CLI, GitHub/Sonar clients
+test/           66 tests (node:test, no API keys): crash/resume SIGKILL, gate
+                paths, workflow, night rounds, CLI, report, config, clients
 scripts/        plug-pull-demo.mjs, fake-tirion.mjs, fake-sonar-fixture.json
 demo-target/    a tiny sample app with deliberate SonarQube smells
+e2b/            E2B sandbox scripts for the unattended 6.5 h run + Tirion setup
 runs/           night-shift.log · ledger.jsonl · checkpoints.jsonl ·
                 morning-report-<date>.md   (state/ and artifacts/ are runtime)
 sonar-project.properties   SonarQube Cloud project config (Sonar way gate, as-is)
