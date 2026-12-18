@@ -1,0 +1,45 @@
+{
+  "projectKey": "nuomi8-ai_owlshift",
+  "issues": [
+    {
+      "key": "AYq9Rk1loose-eq",
+      "rule": "javascript:S1440",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "component": "src/ledger.js",
+      "line": 4,
+      "message": "Use '===' instead of '=='.",
+      "status": "OPEN"
+    },
+    {
+      "key": "AYq9Rk2unused-var",
+      "rule": "javascript:S1481",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "component": "src/ledger.js",
+      "line": 7,
+      "message": "Remove this unused 'unusedDiscount' variable.",
+      "status": "OPEN"
+    },
+    {
+      "key": "AYq9Rk3var-loop",
+      "rule": "javascript:S3504",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "component": "src/ledger.js",
+      "line": 13,
+      "message": "Change 'var' to 'let'.",
+      "status": "OPEN"
+    },
+    {
+      "key": "AYq9Rk4template-literal",
+      "rule": "javascript:S3512",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "component": "src/ledger.js",
+      "line": 20,
+      "message": "Prefer a template literal over string concatenation.",
+      "status": "OPEN"
+    }
+  ]
+}

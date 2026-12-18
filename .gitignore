@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# local environment & secrets
+.env
+.env.local
+
+# Owlshift runtime state (checkpoints, journals, worktrees)
+.owlshift/
+.plug-pull-demo/
+runs/state/
+runs/artifacts/
+
+# coverage
+coverage/
+
+# research scratch (pinned upstream sources, docs snapshots) — not part of the project
+_research/
+
+# OS / editor noise
+.DS_Store
+*.log.tmp

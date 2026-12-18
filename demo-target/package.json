@@ -1,0 +1,10 @@
+{
+  "name": "legacy-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny sample app with a handful of deliberate code smells — the target the local Owlshift demo works on.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

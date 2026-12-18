@@ -1,0 +1,36 @@
+{
+  "fixes": [
+    {
+      "match": "Use '===' instead of '=='",
+      "file": "src/ledger.js",
+      "rule": "javascript:S1440",
+      "search": "if (item.qty == 0) {",
+      "replace": "if (item.qty === 0) {",
+      "note": "replaced loose equality with strict equality"
+    },
+    {
+      "match": "Remove this unused 'unusedDiscount' variable",
+      "file": "src/ledger.js",
+      "rule": "javascript:S1481",
+      "search": "  const unusedDiscount = 0;\n",
+      "replace": "",
+      "note": "removed the unused variable"
+    },
+    {
+      "match": "Change 'var' to 'let'",
+      "file": "src/ledger.js",
+      "rule": "javascript:S3504",
+      "search": "for (var i = 0; i < items.length; i++) {",
+      "replace": "for (let i = 0; i < items.length; i++) {",
+      "note": "declared the loop counter with let"
+    },
+    {
+      "match": "Prefer a template literal over string concatenation",
+      "file": "src/ledger.js",
+      "rule": "javascript:S3512",
+      "search": "return \"$\" + amount.toFixed(2);",
+      "replace": "return `$${amount.toFixed(2)}`;",
+      "note": "rewrote the string as a template literal"
+    }
+  ]
+}

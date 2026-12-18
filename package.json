@@ -1,0 +1,25 @@
+{
+  "name": "owlshift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Owlshift — a night-shift crew of Omega agents that pays down SonarQube issues with Tirion while you sleep.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "night": "node src/main.ts night",
+    "resume": "node src/main.ts resume",
+    "report": "node src/main.ts report",
+    "doctor": "node src/main.ts doctor",
+    "test": "node --test test/*.test.ts",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test-reporter=spec --test-reporter-destination=stdout test/*.test.ts",
+    "plug-pull": "node scripts/plug-pull-demo.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  }
+}
