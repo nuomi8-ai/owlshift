@@ -193,8 +193,6 @@ export class Ledger {
       updatedAt: now,
       ...(existing ?? {}),
       ...patch,
-      issueKey,
-      createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
     this.data.issues[issueKey] = next;
