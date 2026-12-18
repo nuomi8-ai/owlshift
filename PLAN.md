@@ -3,6 +3,12 @@
 > 本文件是 `handoffs/🌙-搭-night-shift-黑客松环境与原型` 的交付物：调研结论 + 完整设计 + 本地原型验证结果 + 下一步外部操作清单。
 > 编写时间：2026-12-18 17:50 CST（距截止 2026-12-24 02:29 CST 约 **5 天 8 小时**）。
 > 本次**没有**创建/推送公开 GitHub 仓库、没有花钱、没有调用付费 API（仅用免费档 Gemini 做了一次 9.5 秒的冒烟测试）。
+>
+> **2026-12-18 18:50 CST 更新：§5.1–§5.2 已完成并验证**
+> - 公开仓库：https://github.com/nuomi8-ai/owlshift （public，MIT，`main` = `79b66768`；`_research/`、`node_modules/`、`.env` 未入库）
+> - SonarQube Cloud 项目：https://sonarcloud.io/project/overview?id=nuomi8-ai_owlshift （org `nuomi8-ai`，project key 即 `nuomi8-ai_owlshift`，与 `sonar-project.properties` 一致；Automatic Analysis 已关，改为 CI-based / GitHub Actions；SonarQubeCloud GitHub App 已装到该 repo）
+> - 令牌已存 vault：`GITHUB_TOKEN_OWLSHIFT`（GitHub OAuth，scope `repo, workflow, read:org`，供 push / PR 自动化）、`SONAR_TOKEN`（SonarQube Cloud user token，30 天有效至 2027-01-16）；GitHub Actions secret `SONAR_TOKEN` 已写入该 repo
+> - CI（run 50279102632，workflow_dispatch on `main`）✅ 成功：`npm ci` → `npm run test:coverage` → `SonarSource/sonarqube-scan-action@v9` → **Quality gate: OK / PASSED**；lcov 被正确解析，**覆盖率 90.7%**（2932/3064 行）；scanner 仅提示 2 条被排除路径未解析（`scripts/fake-tirion.mjs`、`test/helpers.ts`），不影响门
 
 ---
 
@@ -211,16 +217,16 @@ GEMINI_API_KEY="$GEMINI_API_KEY" OWLSHIFT_MODEL=google:gemini-3.5-flash-lite nod
 > 说明：这些涉及「公开仓库 / 账号 / 花钱或长时间占用机器」，本次 brief 明确不做；下面给出**具体做法**，主代理可以直接执行或转成后续 handoff。
 
 ### 5.1 建公开仓库并首推（主代理；GitHub 集成在 main 侧可用）
-1. 在 GitHub `@nuomi8-ai` 下建 **public** 仓库 `owlshift`（license MIT，README 已有）。本地 `work/night-shift/` 已可 `git init -b main` + commit + `git remote add origin https://github.com/nuomi8-ai/owlshift.git` + push（若要保留「赛期内创建」证据，首次 commit 就是今天）。
-2. 确认 `.env`、`node_modules/`、`runs/state/` 不入库（`.gitignore` 已写）。
-3. 开 GitHub Actions 权限：repo Settings → Secrets → Actions 新增 **`SONAR_TOKEN`**（下一步拿）。
+1. ✅ 2026-12-18 完成：在 GitHub `@nuomi8-ai` 下建 **public** 仓库 `owlshift`（license MIT，README 已有）并首推 `main`（commit `79b66768`）。远程 `origin` = https://github.com/nuomi8-ai/owlshift.git。
+2. ✅ 已确认 `.env`、`node_modules/`、`runs/state/`、`_research/` 不入库（`.gitignore` 已写；远端树 44 个文件，无上述路径）。
+3. ✅ GitHub Actions 已启用，repo Secrets → Actions 已新增 **`SONAR_TOKEN`**（经 API 加密写入，2026-12-18 10:46 UTC）。vault 中 `GITHUB_TOKEN_OWLSHIFT` = push / PR 自动化用 token（scope `repo, workflow, read:org`）。
 
 ### 5.2 SonarQube Cloud 导入（浏览器 / GitHub OAuth，免费）
-1. https://sonarcloud.io → Log in with GitHub（`@nuomi8-ai`）→ 建组织（建议 org key `nuomi8-ai`，GitHub 组织/个人均可）。
-2. **Import project** → 选 `nuomi8-ai/owlshift` → 建项目，记下 **Project key**（通常 `nuomi8-ai_owlshift`）→ 若与默认不一致，改 `sonar-project.properties` 与 `.env.example` 的 `<owner>_<repo>`。
-3. 分析方式选 **CI-based analysis（GitHub Actions）**（因为要传 lcov 覆盖率），并把 SonarQube Cloud GitHub App 安装/授权到该 repo（PR 装饰 + gate 状态会出现在 PR 上）。
-4. My Account → Security → 生成 **User Token**（或项目 token）→ 存成 GitHub secret `SONAR_TOKEN`，以及宿主机 env `SONAR_TOKEN`。
-5. 推一次 main → 看 Actions 绿不绿、SonarQube 门是否 OK（首次可能要调 `sonar.exclusions` / lcov 路径；lcov 里 `SF:src/...` 相对路径一般以 projectBaseDir 解析，若 Sonar 报 coverage 0%，见 §6 风险 R3）。
+1. ✅ 已用 GitHub `@nuomi8-ai` 登录 sonarcloud.io，Free plan，创建组织 `nuomi8-ai`。
+2. ✅ 已导入 `nuomi8-ai/owlshift`：project key = **`nuomi8-ai_owlshift`**（与 `sonar-project.properties`、`.env.example` 一致，无需改）。项目页：https://sonarcloud.io/project/overview?id=nuomi8-ai_owlshift
+3. ✅ 分析方式已切到 **CI-based analysis（GitHub Actions）**（Automatic Analysis 已关闭）；SonarQubeCloud GitHub App 已安装到 `nuomi8-ai/owlshift`（仅此 repo）。
+4. ✅ 已生成 user token（名字 `owlshift-night-crew`，30 天有效至 2027-01-16）→ 存 vault `SONAR_TOKEN`，并写入 GitHub repo secret `SONAR_TOKEN`。
+5. ✅ 已触发 main 上 CI（run 50279102632）：Actions 绿，**Quality gate OK（PASSED）**，覆盖率 90.7%（lcov 正常解析，见顶部更新）。
 
 ### 5.3 装 Tirion（必须在别的机器，不能在本沙箱）
 1. 推荐宿主机（见 5.4）上：
