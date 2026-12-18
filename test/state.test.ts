@@ -60,6 +60,7 @@ test("Ledger tracks queued, pending and terminal states across reloads", () => {
   assert.equal(reloaded.get("AYx1")?.attempts, 1);
   assert.equal(reloaded.get("AYx1")?.rule, "javascript:S1440");
   assert.equal(reloaded.get("AYx1")?.createdAt, ledger.get("AYx1")?.createdAt);
+  assert.equal(reloaded.get("AYx1")?.issueKey, "AYx1");
 });
 
 test("checkpoints are saved atomically to the issue directory and can be cleared", () => {
