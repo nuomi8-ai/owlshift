@@ -1,0 +1,1 @@
+{"ts":"2026-12-18T12:19:23.714Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","status":"needs_review","rule":"typescript:S1534","type":"BUG","severity":"MAJOR","pr":2,"gate":"OK","merged":false,"summary":"Tirion successfully removed a duplicate property in src/state.ts, and all tests and quality gates pass."}

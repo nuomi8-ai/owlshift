@@ -1,0 +1,106 @@
+{"ts":"2026-12-18T12:17:06Z","tag":"shift","event":"log","line":"Owlshift night shift starting","project":"nuomi8-ai_owlshift","repo":"nuomi8-ai/owlshift","model":"google:gemini-3.5-flash-lite","hours":"6.5","autoMerge":"low-risk","dryRun":false,"pid":6324}
+{"ts":"2026-12-18T12:17:06Z","tag":"round","event":"log","line":"round 1 starting","pending":0}
+{"ts":"2026-12-18T12:17:07Z","tag":"triage","event":"log","line":"triage 1 open issues, 1 not yet attempted","round":1,"open":1,"fresh":1}
+{"ts":"2026-12-18T12:17:14Z","tag":"triage","event":"log","line":"queued AaKIwI7l9O4JGqD7X0ly (low risk, score 90)","issue":"AaKIwI7l9O4JGqD7X0ly","rule":"typescript:S1534","risk":"low","source":"scout-agent"}
+{"ts":"2026-12-18T12:17:14Z","tag":"start","event":"log","line":"issue shift starting","issue":"AaKIwI7l9O4JGqD7X0ly","rule":"typescript:S1534","type":"BUG","severity":"MAJOR"}
+{"ts":"2026-12-18T12:17:14Z","tag":"step","event":"log","line":"✓ issue","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":0}
+{"ts":"2026-12-18T12:17:14Z","tag":"prepare","event":"log","line":"created worktree","issue":"AaKIwI7l9O4JGqD7X0ly","branch":"owlshift/AaKIwI7l9O4JGqD7X0ly"}
+{"ts":"2026-12-18T12:17:14Z","tag":"step","event":"log","line":"✓ prepare","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":1}
+{"ts":"2026-12-18T12:17:15Z","tag":"step","event":"log","line":"✓ brief","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":2}
+{"ts":"2026-12-18T12:17:15Z","tag":"fix","event":"log","line":"handing issue to Tirion","issue":"AaKIwI7l9O4JGqD7X0ly","cwd":"/home/user/owlshift/.owlshift/worktrees/AaKIwI7l9O4JGqD7X0ly"}
+{"ts":"2026-12-18T12:17:40Z","tag":"fix","event":"log","line":"Tirion finished","issue":"AaKIwI7l9O4JGqD7X0ly","outcome":"completed","files":1,"dur":"24s"}
+{"ts":"2026-12-18T12:17:40Z","tag":"step","event":"log","line":"✓ fix","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":3}
+{"ts":"2026-12-18T12:17:40Z","tag":"verify","event":"log","line":"running tests","issue":"AaKIwI7l9O4JGqD7X0ly","cmd":"npm test --silent"}
+{"ts":"2026-12-18T12:17:57Z","tag":"verify","event":"log","line":"tests passed","issue":"AaKIwI7l9O4JGqD7X0ly","exit":0,"dur":"17.5s"}
+{"ts":"2026-12-18T12:17:57Z","tag":"step","event":"log","line":"✓ verify","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":4}
+{"ts":"2026-12-18T12:17:59Z","tag":"pr","event":"log","line":"opened pull request #2","issue":"AaKIwI7l9O4JGqD7X0ly","pr":2,"url":"https://github.com/nuomi8-ai/owlshift/pull/2","commit":"102eee9ad7c6f5719c86862f9f955d220195aa0f"}
+{"ts":"2026-12-18T12:17:59Z","tag":"step","event":"log","line":"✓ open_pr","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":5}
+{"ts":"2026-12-18T12:18:00Z","tag":"gate","event":"log","line":"poll 1: quality gate is UNKNOWN","issue":"AaKIwI7l9O4JGqD7X0ly","pr":2}
+{"ts":"2026-12-18T12:18:51Z","tag":"gate","event":"log","line":"poll 6: quality gate is NONE","issue":"AaKIwI7l9O4JGqD7X0ly","pr":2}
+{"ts":"2026-12-18T12:19:22Z","tag":"gate","event":"log","line":"poll 9: quality gate is OK","issue":"AaKIwI7l9O4JGqD7X0ly","pr":2}
+{"ts":"2026-12-18T12:19:22Z","tag":"gate","event":"log","line":"sonarqube quality gate: PASSED","issue":"AaKIwI7l9O4JGqD7X0ly","pr":2,"polls":9}
+{"ts":"2026-12-18T12:19:22Z","tag":"step","event":"log","line":"✓ gate","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":6}
+{"ts":"2026-12-18T12:19:23Z","tag":"step","event":"log","line":"✓ keeper","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":7}
+{"ts":"2026-12-18T12:19:23Z","tag":"land","event":"log","line":"outcome recorded: needs_review","issue":"AaKIwI7l9O4JGqD7X0ly","pr":2,"gate":"OK"}
+{"ts":"2026-12-18T12:19:23Z","tag":"step","event":"log","line":"✓ land","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":8}
+{"ts":"2026-12-18T12:19:23Z","tag":"step","event":"log","line":"✓ done","issue":"AaKIwI7l9O4JGqD7X0ly","superstep":9}
+{"ts":"2026-12-18T12:19:23Z","tag":"work","event":"log","line":"AaKIwI7l9O4JGqD7X0ly workflow finished: needs_review","issue":"AaKIwI7l9O4JGqD7X0ly","status":"needs_review","resumed":false}
+{"ts":"2026-12-18T12:19:24Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T12:19:24Z","tag":"heartbeat","event":"log","line":"round 1 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T12:19:24Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T12:39:24.100Z"}
+{"ts":"2026-12-18T12:39:24Z","tag":"round","event":"log","line":"round 2 starting","pending":0}
+{"ts":"2026-12-18T12:39:24Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":2,"open":1,"fresh":0}
+{"ts":"2026-12-18T12:39:24Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T12:39:24Z","tag":"heartbeat","event":"log","line":"round 2 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T12:39:24Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T12:59:24.762Z"}
+{"ts":"2026-12-18T12:59:24Z","tag":"round","event":"log","line":"round 3 starting","pending":0}
+{"ts":"2026-12-18T12:59:25Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":3,"open":1,"fresh":0}
+{"ts":"2026-12-18T12:59:25Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T12:59:25Z","tag":"heartbeat","event":"log","line":"round 3 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T12:59:25Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T13:19:25.409Z"}
+{"ts":"2026-12-18T13:22:19Z","tag":"round","event":"log","line":"round 4 starting","pending":0}
+{"ts":"2026-12-18T13:22:19Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":4,"open":1,"fresh":0}
+{"ts":"2026-12-18T13:22:19Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T13:22:19Z","tag":"heartbeat","event":"log","line":"round 4 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T13:22:19Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T13:42:19.824Z"}
+{"ts":"2026-12-18T13:42:19Z","tag":"round","event":"log","line":"round 5 starting","pending":0}
+{"ts":"2026-12-18T13:42:20Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":5,"open":1,"fresh":0}
+{"ts":"2026-12-18T13:42:20Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T13:42:20Z","tag":"heartbeat","event":"log","line":"round 5 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T13:42:20Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T14:02:20.604Z"}
+{"ts":"2026-12-18T14:02:20Z","tag":"round","event":"log","line":"round 6 starting","pending":0}
+{"ts":"2026-12-18T14:02:21Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":6,"open":1,"fresh":0}
+{"ts":"2026-12-18T14:02:21Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T14:02:21Z","tag":"heartbeat","event":"log","line":"round 6 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T14:02:21Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T14:22:21.333Z"}
+{"ts":"2026-12-18T14:22:23Z","tag":"round","event":"log","line":"round 7 starting","pending":0}
+{"ts":"2026-12-18T14:22:24Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":7,"open":1,"fresh":0}
+{"ts":"2026-12-18T14:22:24Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T14:22:24Z","tag":"heartbeat","event":"log","line":"round 7 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T14:22:24Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T14:42:24.336Z"}
+{"ts":"2026-12-18T14:42:24Z","tag":"round","event":"log","line":"round 8 starting","pending":0}
+{"ts":"2026-12-18T14:42:24Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":8,"open":1,"fresh":0}
+{"ts":"2026-12-18T14:42:25Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T14:42:25Z","tag":"heartbeat","event":"log","line":"round 8 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T14:42:25Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T15:02:25.116Z"}
+{"ts":"2026-12-18T15:02:25Z","tag":"round","event":"log","line":"round 9 starting","pending":0}
+{"ts":"2026-12-18T15:02:25Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":9,"open":1,"fresh":0}
+{"ts":"2026-12-18T15:02:25Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T15:02:25Z","tag":"heartbeat","event":"log","line":"round 9 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T15:02:25Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T15:22:25.792Z"}
+{"ts":"2026-12-18T15:52:19Z","tag":"round","event":"log","line":"round 10 starting","pending":0}
+{"ts":"2026-12-18T15:52:19Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":10,"open":1,"fresh":0}
+{"ts":"2026-12-18T15:52:19Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T15:52:19Z","tag":"heartbeat","event":"log","line":"round 10 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T15:52:19Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T16:12:19.693Z"}
+{"ts":"2026-12-18T16:12:19Z","tag":"round","event":"log","line":"round 11 starting","pending":0}
+{"ts":"2026-12-18T16:12:20Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":11,"open":1,"fresh":0}
+{"ts":"2026-12-18T16:12:20Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T16:12:20Z","tag":"heartbeat","event":"log","line":"round 11 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T16:12:20Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T16:32:20.417Z"}
+{"ts":"2026-12-18T16:32:20Z","tag":"round","event":"log","line":"round 12 starting","pending":0}
+{"ts":"2026-12-18T16:32:20Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":12,"open":1,"fresh":0}
+{"ts":"2026-12-18T16:32:21Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T16:32:21Z","tag":"heartbeat","event":"log","line":"round 12 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T16:32:21Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T16:52:21.099Z"}
+{"ts":"2026-12-18T17:22:22Z","tag":"round","event":"log","line":"round 13 starting","pending":0}
+{"ts":"2026-12-18T17:22:22Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":13,"open":1,"fresh":0}
+{"ts":"2026-12-18T17:22:23Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T17:22:23Z","tag":"heartbeat","event":"log","line":"round 13 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T17:22:23Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T17:42:23.240Z"}
+{"ts":"2026-12-18T17:42:23Z","tag":"round","event":"log","line":"round 14 starting","pending":0}
+{"ts":"2026-12-18T17:42:23Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":14,"open":1,"fresh":0}
+{"ts":"2026-12-18T17:42:24Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T17:42:24Z","tag":"heartbeat","event":"log","line":"round 14 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T17:42:24Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T18:02:24.049Z"}
+{"ts":"2026-12-18T18:02:24Z","tag":"round","event":"log","line":"round 15 starting","pending":0}
+{"ts":"2026-12-18T18:02:24Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":15,"open":1,"fresh":0}
+{"ts":"2026-12-18T18:02:24Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T18:02:24Z","tag":"heartbeat","event":"log","line":"round 15 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T18:02:24Z","tag":"sleep","event":"log","line":"next round in 20 min at 2026-12-18T18:22:24.676Z"}
+{"ts":"2026-12-18T18:52:24Z","tag":"round","event":"log","line":"round 16 starting","pending":0}
+{"ts":"2026-12-18T18:52:24Z","tag":"triage","event":"log","line":"triage 1 open issues, 0 not yet attempted","round":16,"open":1,"fresh":0}
+{"ts":"2026-12-18T18:52:24Z","tag":"gate","event":"log","line":"sonarqube quality gate (main): PASSED","status":"OK","detail":"OK (5 conditions)"}
+{"ts":"2026-12-18T18:52:24Z","tag":"heartbeat","event":"log","line":"round 16 done — crew alive","pending":0,"mainGate":"OK"}
+{"ts":"2026-12-18T18:52:29Z","tag":"scribe","event":"log","line":"morning report composed","file":"/home/user/owlshift/runs/morning-report-2026-12-18.md","narrative":"agent"}
+{"ts":"2026-12-18T18:52:29Z","tag":"report","event":"log","line":"morning report written","file":"/home/user/owlshift/runs/morning-report-2026-12-18.md","rounds":16,"heartbeats":16}

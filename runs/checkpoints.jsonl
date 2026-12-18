@@ -1,0 +1,11 @@
+{"ts":"2026-12-18T12:17:14.963Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":0,"phase":"after_superstep","completed":["issue"],"next":["prepare"]}
+{"ts":"2026-12-18T12:17:14.995Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":1,"phase":"after_superstep","completed":["issue","prepare"],"next":["brief"]}
+{"ts":"2026-12-18T12:17:15.938Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":2,"phase":"after_superstep","completed":["issue","prepare","brief"],"next":["fix"]}
+{"ts":"2026-12-18T12:17:40.064Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":3,"phase":"after_superstep","completed":["issue","prepare","brief","fix"],"next":["verify"]}
+{"ts":"2026-12-18T12:17:57.568Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":4,"phase":"after_superstep","completed":["issue","prepare","brief","fix","verify"],"next":["open_pr"]}
+{"ts":"2026-12-18T12:17:59.802Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":5,"phase":"after_superstep","completed":["issue","prepare","brief","fix","verify","open_pr"],"next":["gate"]}
+{"ts":"2026-12-18T12:19:22.315Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":6,"phase":"after_superstep","completed":["issue","prepare","brief","fix","verify","open_pr","gate"],"next":["keeper"]}
+{"ts":"2026-12-18T12:19:23.709Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":7,"phase":"after_superstep","completed":["issue","prepare","brief","fix","verify","open_pr","gate","keeper"],"next":["land"]}
+{"ts":"2026-12-18T12:19:23.896Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":8,"phase":"after_superstep","completed":["issue","prepare","brief","fix","verify","open_pr","gate","keeper","land"],"next":["done"]}
+{"ts":"2026-12-18T12:19:23.902Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":9,"phase":"after_superstep","completed":["issue","prepare","brief","fix","verify","open_pr","gate","keeper","land","done"],"next":[]}
+{"ts":"2026-12-18T12:19:23.903Z","issueKey":"AaKIwI7l9O4JGqD7X0ly","superstep":9,"phase":"finished","completed":["issue","prepare","brief","fix","verify","open_pr","gate","keeper","land","done"],"next":[]}
