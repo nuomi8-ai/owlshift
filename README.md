@@ -198,7 +198,65 @@ Cloud project, real Tirion 0.5.0.983, real GitHub PR) on **2026-12-18
 - The raw smoke-drill files (log, checkpoint, ledger, gate/verify/fix results,
   `tirion-result.json`, `fix.patch`, morning report) are archived in
   [`e2b/results/`](e2b/results) next to the sandbox scripts; the 6.5-hour
-  night-shift log will be committed in `runs/` as the hackathon requires.
+  night-shift log, events, ledger, checkpoints and morning report are committed
+  in [`runs/`](runs).
+
+## The 6.5-hour night shift — 2026-12-18 → 2026-12-19
+
+A real, unattended shift ran on an E2B sandbox with the real Tirion CLI, the
+real SonarQube Cloud project and real GitHub pull requests:
+
+| | |
+| --- | --- |
+| Host | E2B sandbox `owlshift-node22` — 2 vCPU / 4 GiB, Node 22.24.0, Tirion 0.5.0.983, Omega 1.5.0 |
+| Models | Omega agents `google:gemini-3.5-flash-lite` · Tirion `gemini-3.1-flash-lite` |
+| Shift | **2026-12-18 20:17:06 → 2026-12-19 02:52:29 CST** (12:17:06Z → 18:52:29Z) — 6 h 35 min, one process (pid 6324) |
+| Rounds · heartbeats · crashes recovered | **16 · 16 · 0** |
+| Evidence | [`runs/night-shift.log`](runs/night-shift.log) (106 timestamped lines) · [`runs/events.jsonl`](runs/events.jsonl) · [`runs/checkpoints.jsonl`](runs/checkpoints.jsonl) · [`runs/ledger.jsonl`](runs/ledger.jsonl) · [`runs/morning-report-2026-12-18.md`](runs/morning-report-2026-12-18.md) · [`runs/night-stdout.log`](runs/night-stdout.log) |
+
+What happened in round 1:
+
+1. `[triage]` Scout read the open SonarQube issues (1 open, 1 fresh) and queued
+   `AaKIwI7l9O4JGqD7X0ly` — `typescript:S1534`, BUG / MAJOR, `src/state.ts:196`,
+   "Duplicate name 'updatedAt'." (low risk, score 90, `source=scout-agent`).
+2. `[fix]` Tirion finished in **24 s** (1 file changed); `[verify]` the tests
+   passed in **17.5 s**.
+3. `[pr]` opened **PR #2** — <https://github.com/nuomi8-ai/owlshift/pull/2>
+   (head `102eee9ad7c6`).
+4. `[gate]` the SonarQube quality gate for PR #2 turned `OK` on poll 9, about
+   80 s after the PR was opened.
+5. `[land]` Keeper recorded **`needs_review`**: BUG / MAJOR is not in the
+   low-risk auto-merge class, so the gate-green PR waited for a human.
+6. Rounds 2–16 triaged the remaining open issues (there were none left to pick),
+   checked the `main` quality gate (`PASSED`, 5 conditions) and wrote one
+   timestamped heartbeat each.
+
+The PR was reviewed and **squash-merged as `0198dbbc`** on 2026-12-19
+10:41:30Z. On `main` right after the merge:
+
+- GitHub Actions [`ci` run 50477509967](https://github.com/nuomi8-ai/owlshift/actions/runs/50477509967): **success**
+- `npm run test:coverage`: **66 / 66 tests pass**, **97.60 %** line coverage
+- SonarQube Cloud: **quality gate PASSED** (5 conditions: new
+  reliability / security / maintainability rating A, 0.0 % new duplicated
+  lines, 100 % hotspots reviewed), **0 open issues**, 91.7 % coverage on `main` —
+  <https://sonarcloud.io/dashboard?id=nuomi8-ai_owlshift&branch=main>
+
+Honest notes:
+
+- **E2B Hobby caps a sandbox at 1 hour of continuous runtime.** The sandbox was
+  created with `lifecycle.on_timeout="pause"` and an external `keepalive.py`
+  resumed it (`Sandbox.connect`), so the same process carried on. Paused
+  stretches show up as longer gaps between rounds (about 50 minutes between
+  rounds 9→10, 12→13 and 15→16); the wall-clock shift is still one 6 h 35 min
+  run in one log file.
+- **Vortex was not enabled** on the free SonarQube Cloud organisation, so
+  `tirion-result.json` has no `vortex` block; Owlshift's own `gate` step enforced
+  the quality gate and Keeper never merges without `OK`.
+- After PR #1 was merged (before the long shift) only **one** SonarQube issue
+  was left open, so the crew fixed that one; the rest of the night is honest
+  heartbeat + gate-check log, not filler.
+- Both PRs (#1 from the pull-the-plug drill, #2 from the 6.5-hour shift) were
+  merged by the maintainer after review: #1 as `9b7baa63`, #2 as `0198dbbc`.
 
 ## Running the 6.5-hour shift unattended on E2B
 
